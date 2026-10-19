@@ -1,0 +1,18 @@
+# Configuracion local con credenciales
+/config/config.php
+/config/config.local.php
+/.env
+
+# Script temporal de conexion
+/persistencia/conexiondb.php
+
+# Dependencias
+/vendor/
+
+# Editores
+/.vscode/
+/.idea/
+
+# Archivos temporales
+*.log
+Thumbs.db
