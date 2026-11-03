@@ -3,14 +3,14 @@
 spl_autoload_register(function ($clase) {
 
 
-    $prefijo = 'Logica\\';
-    $baseDir = __DIR__ . '/../logica/';
+    $prefijo = 'KineDates\\';
+    $baseDir = __DIR__ . '/../';
 
-    $ruta = $baseDir . str_replace($prefijo, '', $clase) . '.php';
+    $ruta = $baseDir . str_replace('\\', '/', strtolower(str_replace($prefijo, '', $clase))) . '.php';  
 
     if (file_exists($ruta)) {
         require_once $ruta;
     }
-})
+});
 
 ?>
