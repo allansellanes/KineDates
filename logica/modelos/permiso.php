@@ -26,7 +26,6 @@ class Permiso {
     const CANCELAR_TURNO = 'cancelar_turno';
     const REPROGRAMAR_TURNO = 'reprogramar_turno';
     const ACTUALIZAR_ESTADO_TURNO = 'actualizar_estado_turno';
- 
     //MODULO 5: tratamientos e historial
     const REGISTRAR_TRATAMIENTO = 'registrar_tratamiento';
     const REGISTRAR_SESION = 'registrar_sesion';
