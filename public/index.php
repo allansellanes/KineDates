@@ -1,4 +1,20 @@
 <?php
+require_once __DIR__ . '/../persistencia/conexiondb.php';
+use KineDates\Persistencia\ConexionDB;
+
+try {
+    $pdo = ConexionDB::getInstance()->getConexion();
+    echo "Conexión a la base de datos exitosa.";
+
+    //PRUEBA DE LECTURA: deberían aparecer los 5 datos que insertó datos.sql
+    $consulta = $pdo->query("SELECT * FROM estado_turno ORDER BY id_estado_turno");
+    foreach ($consulta->fetchall() as $estado) {
+        echo $estado['id_estado_turno'] . " - " . $estado['nombre'] . "<br>";
+    }
+}   catch (Exception $e) {
+    echo "Error: " . $e->getMessage();
+}
+
 require_once __DIR__ . '/../config/autoload.php';
 require_once __DIR__ . '/../config/config.php';
 

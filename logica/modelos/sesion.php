@@ -1,6 +1,4 @@
 <?php
-
-//El namespace tiene que coincidir con la carpeta donde esta el archivo
 namespace KineDates\Logica\Modelos;
 
 use KineDates\Logica\Excepciones\ValidacionException;
@@ -77,13 +75,13 @@ class Sesion {
         $this->fecha = $fecha;
     }
 
-    //Las observaciones y las indicaciones son opcionales: si vienen vacias se guarda null
+    //Las observaciones y las indicaciones son obligatorias (las columnas de la tabla sesion son NOT NULL)
     public function setObservaciones($observaciones) {
-        $this->observaciones = $this->validarTextoOpcional($observaciones, 'observaciones');
+        $this->observaciones = $this->validarTexto($observaciones, 'observaciones');
     }
 
     public function setIndicaciones($indicaciones) {
-        $this->indicaciones = $this->validarTextoOpcional($indicaciones, 'indicaciones');
+        $this->indicaciones = $this->validarTexto($indicaciones, 'indicaciones');
     }
 
     //Solo se guardan los id del turno y el tratamiento.
@@ -104,13 +102,11 @@ class Sesion {
     }
 
     //AUXILIAR PRIVADO
-    private function validarTextoOpcional($texto, $campo) {
-        if ($texto !== null) {
-            $texto = trim($texto);
-        }
+    private function validarTexto($texto, $campo) {
+        $texto = trim((string)$texto);
 
-        if ($texto === null || $texto === '') {
-            return null;
+        if ($texto === '') {
+            throw new ValidacionException("Las $campo son obligatorias.");
         }
         if (mb_strlen($texto) > 1000) {
             throw new ValidacionException("Las $campo no pueden superar los 1000 caracteres.");
