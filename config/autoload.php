@@ -1,16 +1,19 @@
 <?php
-
 spl_autoload_register(function ($clase) {
-
-
     $prefijo = 'KineDates\\';
-    $baseDir = __DIR__ . '/../';
 
-    $ruta = $baseDir . str_replace('\\', '/', strtolower(str_replace($prefijo, '', $clase))) . '.php';  
+    // Solo cargamos clases de nuestro proyecto
+    if (strpos($clase, $prefijo) !== 0) {
+        return;
+    }
 
-    if (file_exists($ruta)) {
-        require_once $ruta;
+    // Sacamos "KineDates\" y convertimos el namespace en ruta
+    $relativa = substr($clase, strlen($prefijo));
+    $ruta = strtolower(str_replace('\\', '/', $relativa));
+
+    $archivo = __DIR__ . '/../' . $ruta . '.php';
+
+    if (file_exists($archivo)) {
+        require_once $archivo;
     }
 });
-
-?>
