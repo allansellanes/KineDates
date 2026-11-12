@@ -69,6 +69,20 @@ class AutenticacionServicio implements IAutenticacionServicio {
         return $usuario;
     }
 
+    //USUARIO CON SESION ABIERTA (lo usan las pantallas que piden estar logueado)
+    public function obtenerUsuarioActual(): ?Usuario {
+        $this->abrirSesionPHP();
+        if (empty($_SESSION['id_usuario'])) {
+            return null;
+        }
+        $usuario = $this->repositorio->buscarPorId((int) $_SESSION['id_usuario']);
+        //Si el usuario ya no existe o lo desactivaron, la sesion deja de valer
+        if ($usuario === null || !$usuario->estaActivo()) {
+            return null;
+        }
+        return $usuario;
+    }
+
     //CIERRE DE SESION (RF 001-03)
     public function cerrarSesion(): void {
         $this->abrirSesionPHP();
