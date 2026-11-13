@@ -58,6 +58,7 @@ try {
                 </li>
             <?php } ?>
         <?php } ?>
+        <li><a href="perfil.php">Mi perfil</a></li>
     </ul>
 
     <form method="post" action="logout.php">
