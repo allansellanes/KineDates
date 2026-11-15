@@ -25,7 +25,9 @@ if ($usuario === null) {
 //Mensaje que dejo la pantalla anterior antes de redirigir (se muestra una sola vez)
 $mensaje_ok = $_SESSION['mensaje_ok'] ?? '';
 unset($_SESSION['mensaje_ok']);
-$mensaje_error = '';
+//Igual para un error que dejo una pantalla de accion (por ejemplo turno_accion.php)
+$mensaje_error = $_SESSION['mensaje_error'] ?? '';
+unset($_SESSION['mensaje_error']);
 
 //Escapa un texto para mostrarlo en HTML (evita que alguien meta codigo en un nombre, por ejemplo)
 function h($texto) {
@@ -37,6 +39,13 @@ function redirigir($destino, $mensaje = '') {
     if ($mensaje !== '') {
         $_SESSION['mensaje_ok'] = $mensaje;
     }
+    header('Location: ' . $destino);
+    exit;
+}
+
+//Igual que redirigir() pero deja un mensaje de error
+function redirigir_error($destino, $mensaje) {
+    $_SESSION['mensaje_error'] = $mensaje;
     header('Location: ' . $destino);
     exit;
 }

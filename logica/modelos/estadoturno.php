@@ -1,4 +1,6 @@
 <?php
+
+//El namespace tiene que coincidir con la carpeta donde esta el archivo
 namespace KineDates\Logica\Modelos;
 
 //Estados de un turno. Los numeros tienen que ser LOS MISMOS que los id de la tabla estado_turno
