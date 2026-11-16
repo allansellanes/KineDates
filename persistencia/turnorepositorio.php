@@ -112,6 +112,21 @@ class TurnoRepositorio implements ITurnoRepositorio {
         }
     }
 
+    public function listarActivosFuturos(int $id_profesional): array {
+        try {
+            $consulta = $this->pdo->prepare('SELECT ' . self::COLUMNAS . ' FROM turno t WHERE t.id_profesional = ? AND t.fecha >= ? AND t.id_estado_turno IN (1, 2) ORDER BY t.fecha, t.hora_inicio');
+            $consulta->execute(array($id_profesional, date('Y-m-d')));
+
+            $turnos = array();
+            foreach ($consulta->fetchAll(PDO::FETCH_ASSOC) as $fila) {
+                $turnos[] = $this->armarTurno($fila);
+            }
+            return $turnos;
+        } catch (PDOException $e) {
+            throw $this->errorBD($e, 'No se pudieron consultar los turnos del profesional.');
+        }
+    }
+
     public function horasOcupadas(int $id_profesional, string $fecha): array {
         try {
             $consulta = $this->pdo->prepare('SELECT hora_inicio FROM turno WHERE id_profesional = ? AND fecha = ? AND id_estado_turno IN (1, 2)');

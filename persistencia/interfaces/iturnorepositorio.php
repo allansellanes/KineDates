@@ -26,6 +26,10 @@ interface ITurnoRepositorio {
     //$excluir_id sirve para reprogramar: el turno que se esta moviendo no cuenta.
     public function existeTurnoActivo(int $id_profesional, string $fecha, string $hora, ?int $excluir_id = null): bool;
 
+    //Turnos activos (pendientes o confirmados) de un profesional desde hoy en adelante.
+    //Los usa la disponibilidad para no dejar turnos sin horario de atencion.
+    public function listarActivosFuturos(int $id_profesional): array;
+
     //Horas ("HH:MM") ocupadas por turnos activos del profesional en una fecha
     public function horasOcupadas(int $id_profesional, string $fecha): array;
 

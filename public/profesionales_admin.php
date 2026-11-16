@@ -85,14 +85,16 @@ $modificando = $form_id > 0;
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/estilo.css">
     <title>KineDates - Profesionales</title>
 </head>
 <body>
     <p><a href="menu.php">&larr; Menú</a></p>
     <h1>Gestionar profesionales</h1>
 
-    <?php if ($mensaje_ok !== '') { ?><p><strong><?= h($mensaje_ok) ?></strong></p><?php } ?>
-    <?php if ($mensaje_error !== '') { ?><p><strong>Error:</strong> <?= h($mensaje_error) ?></p><?php } ?>
+    <?php if ($mensaje_ok !== '') { ?><p class="mensaje ok"><?= h($mensaje_ok) ?></p><?php } ?>
+    <?php if ($mensaje_error !== '') { ?><p class="mensaje error"><?= h($mensaje_error) ?></p><?php } ?>
 
     <h2><?= $modificando ? 'Modificar profesional: ' . h($form_nombre . ' ' . $form_apellido) : 'Nuevo profesional' ?></h2>
     <?php if ($modificando) { ?>
@@ -141,7 +143,7 @@ $modificando = $form_id > 0;
     <?php if (count($profesionales) === 0) { ?>
         <p>Todavía no hay profesionales.</p>
     <?php } else { ?>
-        <table border="1" cellpadding="5">
+        <table>
             <tr><th>Nombre</th><th>Matrícula</th><th>Correo</th><th>Especialidades</th><th>Acciones</th></tr>
             <?php foreach ($profesionales as $p) { ?>
                 <tr>

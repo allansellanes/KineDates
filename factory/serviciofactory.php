@@ -69,7 +69,7 @@ class ServicioFactory {
     }
 
     public static function crearDisponibilidadServicio(): IDisponibilidadServicio {
-        return new DisponibilidadServicio(new DisponibilidadRepositorio(self::conexion()));
+        return new DisponibilidadServicio(new DisponibilidadRepositorio(self::conexion()), new TurnoRepositorio(self::conexion()));
     }
 
     public static function crearTurnoServicio(): ITurnoServicio {

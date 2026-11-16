@@ -51,17 +51,19 @@ try {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/estilo.css">
     <title>KineDates - Iniciar sesión</title>
 </head>
-<body>
+<body class="centrado">
     <h1>Iniciar sesión</h1>
 
     <?php if ($mensaje_ok !== '') { ?>
-        <p><strong><?= htmlspecialchars($mensaje_ok) ?></strong></p>
+        <p class="mensaje ok"><?= htmlspecialchars($mensaje_ok) ?></p>
     <?php } ?>
 
     <?php if ($mensaje_error !== '') { ?>
-        <p><strong>Error:</strong> <?= htmlspecialchars($mensaje_error) ?></p>
+        <p class="mensaje error"><?= htmlspecialchars($mensaje_error) ?></p>
     <?php } ?>
 
     <form method="post" action="login.php">

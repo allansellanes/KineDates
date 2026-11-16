@@ -1,0 +1,79 @@
+/* KineDates - hoja de estilos unica, usada por todas las pantallas.
+   Esta hecha con selectores de elemento (body, table, form...) para que las paginas no necesiten clases,
+   salvo .mensaje (avisos) y .centrado (login y registro). */
+
+/* Colores en un solo lugar: para cambiar el aspecto de toda la app se cambian estas variables */
+:root {
+    --color: #0f766e;        /* verde azulado: botones, titulos, encabezados de tabla */
+    --color-oscuro: #115e59; /* al pasar el mouse */
+    --fondo: #f1f5f4;
+    --borde: #cfd8d6;
+    --texto: #1f2937;
+    --ok: #166534;
+    --ok-fondo: #dcfce7;
+    --error: #991b1b;
+    --error-fondo: #fee2e2;
+}
+
+* { box-sizing: border-box; }
+
+/* Pagina: fondo gris claro y el contenido en una "tarjeta" blanca centrada */
+html { background: var(--fondo); }
+body {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 1.5rem 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: var(--texto);
+}
+body.centrado { max-width: 420px; }
+
+h1 { margin-top: 0; color: var(--color); }
+h2 { margin-top: 1.8rem; padding-bottom: 0.3rem; border-bottom: 2px solid var(--borde); }
+a { color: var(--color); }
+
+/* Tablas */
+table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1rem; }
+th, td { padding: 0.5rem 0.7rem; border: 1px solid var(--borde); text-align: left; vertical-align: top; }
+th { background: var(--color); color: #fff; }
+tr:nth-child(even) td { background: #f8fafa; }
+
+/* Formularios */
+form { margin: 0.5rem 0; }
+label { display: inline-block; margin-right: 0.8rem; }
+input[type=text], input[type=email], input[type=password], input[type=time],
+input[type=date], input[type=number], select, textarea {
+    padding: 0.4rem 0.5rem;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    font: inherit;
+}
+fieldset { margin: 0.5rem 0 1rem; border: 1px solid var(--borde); border-radius: 4px; }
+legend { padding: 0 0.4rem; font-weight: bold; }
+
+/* Botones */
+button {
+    padding: 0.4rem 0.9rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--color);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+button:hover { background: var(--color-oscuro); }
+
+/* Avisos: .ok cuando salio bien, .error cuando algo fallo */
+.mensaje { padding: 0.6rem 0.9rem; border-radius: 4px; }
+.mensaje.ok { background: var(--ok-fondo); color: var(--ok); }
+.mensaje.error { background: var(--error-fondo); color: var(--error); }
+
+/* Celular: las tablas se pueden desplazar hacia el costado */
+@media (max-width: 700px) {
+    body { margin: 0; padding: 1rem; border-radius: 0; }
+    table { display: block; overflow-x: auto; }
+}

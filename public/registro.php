@@ -53,13 +53,15 @@ try {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/estilo.css">
     <title>KineDates - Registro</title>
 </head>
-<body>
+<body class="centrado">
     <h1>Crear cuenta</h1>
 
     <?php if ($mensaje_error !== '') { ?>
-        <p><strong>Error:</strong> <?= htmlspecialchars($mensaje_error) ?></p>
+        <p class="mensaje error"><?= htmlspecialchars($mensaje_error) ?></p>
     <?php } ?>
 
     <form method="post" action="registro.php">

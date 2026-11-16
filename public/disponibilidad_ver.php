@@ -32,19 +32,21 @@ try {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/estilo.css">
     <title>KineDates - Disponibilidad</title>
 </head>
 <body>
     <p><a href="profesionales.php">&larr; Profesionales</a></p>
     <h1>Disponibilidad<?= $profesional !== null ? ' de ' . h($profesional->getNombreCompleto()) : '' ?></h1>
 
-    <?php if ($mensaje_error !== '') { ?><p><strong>Error:</strong> <?= h($mensaje_error) ?></p><?php } ?>
+    <?php if ($mensaje_error !== '') { ?><p class="mensaje error"><?= h($mensaje_error) ?></p><?php } ?>
 
     <?php if ($profesional !== null) { ?>
         <?php if (count($disponibilidades) === 0) { ?>
             <p>Este profesional todavía no cargó su disponibilidad.</p>
         <?php } else { ?>
-            <table border="1" cellpadding="5">
+            <table>
                 <tr><th>Día</th><th>Horario</th><th>Duración del turno</th><th>Turnos posibles</th></tr>
                 <?php foreach ($disponibilidades as $d) { ?>
                     <tr>

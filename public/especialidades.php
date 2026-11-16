@@ -25,13 +25,15 @@ try {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/estilo.css">
     <title>KineDates - Especialidades</title>
 </head>
 <body>
     <p><a href="menu.php">&larr; Menú</a></p>
     <h1>Especialidades</h1>
 
-    <?php if ($mensaje_error !== '') { ?><p><strong>Error:</strong> <?= h($mensaje_error) ?></p><?php } ?>
+    <?php if ($mensaje_error !== '') { ?><p class="mensaje error"><?= h($mensaje_error) ?></p><?php } ?>
 
     <?php if (count($especialidades) === 0) { ?>
         <p>No hay especialidades disponibles.</p>
