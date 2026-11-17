@@ -102,5 +102,6 @@ try {
         <p><label>Repetir contraseña nueva:<br><input type="password" name="contrasena_repetir" required></label></p>
         <p><button type="submit">Cambiar contraseña</button></p>
     </form>
+    <?php require __DIR__ . '/pie.php'; ?>
 </body>
 </html>

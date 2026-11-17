@@ -117,5 +117,6 @@ try {
             <?php } ?>
         </table>
     <?php } ?>
+    <?php require __DIR__ . '/pie.php'; ?>
 </body>
 </html>

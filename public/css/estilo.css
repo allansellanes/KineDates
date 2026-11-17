@@ -1,3 +1,4 @@
+
 /* KineDates - hoja de estilos unica, usada por todas las pantallas.
    Esta hecha con selectores de elemento (body, table, form...) para que las paginas no necesiten clases,
    salvo .mensaje (avisos) y .centrado (login y registro). */
@@ -21,7 +22,7 @@
 html { background: var(--fondo); }
 body {
     max-width: 960px;
-    margin: 2rem auto;
+    margin: 2rem auto 5rem;
     padding: 1.5rem 2rem;
     background: #fff;
     border-radius: 8px;
@@ -74,6 +75,24 @@ button:hover { background: var(--color-oscuro); }
 
 /* Celular: las tablas se pueden desplazar hacia el costado */
 @media (max-width: 700px) {
-    body { margin: 0; padding: 1rem; border-radius: 0; }
+    body { margin: 0 0 5rem; padding: 1rem; border-radius: 0; }
     table { display: block; overflow-x: auto; }
+}
+
+/* Pie de pagina */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: #fff;
+    border-top: 2px solid var(--color);
+    color: var(--texto);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
 }

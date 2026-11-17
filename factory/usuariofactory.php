@@ -12,10 +12,7 @@ use KineDates\Logica\Modelos\Usuario;
 //y recibe un Usuario (en realidad un Paciente, Profesional o Administrador) sin conocer las clases concretas.
 class UsuarioFactory {
 
-    //$tipo es una constante de Rol (Rol::PACIENTE, Rol::PROFESIONAL, Rol::ADMINISTRADOR).
-    //$datos es un array con las claves: id_usuario, nombre, apellido, correo, contrasena, activo, telefonos
-    //y, solo para el profesional: matricula, descripcion, especialidades.
-    //Si falta un dato obligatorio, la entidad lanza ValidacionException con el mensaje correspondiente.
+  // Recibe el tipo de usuario y sus datos, y crea el objeto correspondiente.
     public static function crearUsuario(string $tipo, array $datos): Usuario {
         $id_usuario = $datos['id_usuario'] ?? null;
         $nombre = $datos['nombre'] ?? '';

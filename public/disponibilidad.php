@@ -1,20 +1,21 @@
+
 <?php
 require_once __DIR__ . '/requiere_login.php';
-
+ 
 use KineDates\Factory\ServicioFactory;
 use KineDates\Logica\Excepciones\ValidacionException;
 use KineDates\Logica\Modelos\Permiso;
-
+ 
 //Disponibilidad horaria del propio profesional.
 //Se ve como una semana (un renglon por dia). Se puede agregar el mismo horario a varios dias a la vez.
 if (!$usuario->tienePermiso(Permiso::GESTIONAR_DISPONIBILIDAD)) {
     redirigir('menu.php');
 }
-
+ 
 $dias = array(1 => 'Lunes', 2 => 'Martes', 3 => 'Miércoles', 4 => 'Jueves', 5 => 'Viernes', 6 => 'Sábado', 7 => 'Domingo');
 $duraciones = array(15, 20, 30, 40, 45, 60, 90);
 $por_dia = array(1 => array(), 2 => array(), 3 => array(), 4 => array(), 5 => array(), 6 => array(), 7 => array());
-
+ 
 //Valores del formulario (form_id = 0 es un alta; con id es una modificacion)
 $form_id = 0;
 $form_dias = array();
@@ -22,10 +23,10 @@ $form_dia = 1;
 $form_inicio = '';
 $form_fin = '';
 $form_duracion = 30;
-
+ 
 try {
     $servicio = ServicioFactory::crearDisponibilidadServicio();
-
+ 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             verificar_csrf();
@@ -36,7 +37,7 @@ try {
             $form_inicio = trim($_POST['hora_inicio'] ?? '');
             $form_fin = trim($_POST['hora_fin'] ?? '');
             $form_duracion = (int)($_POST['duracion_turno'] ?? 0);
-
+ 
             if ($accion === 'crear') {
                 $cantidad = $servicio->registrarDisponibilidades($usuario, $form_dias, $form_inicio, $form_fin, $form_duracion);
                 redirigir('disponibilidad.php', $cantidad === 1 ? 'Horario agregado.' : 'Horario agregado en ' . $cantidad . ' días.');
@@ -51,11 +52,11 @@ try {
             $mensaje_error = $e->getMessage();
         }
     }
-
+ 
     foreach ($servicio->listarDisponibilidades($usuario, $usuario->getId_usuario()) as $d) {
         $por_dia[$d->getDia_semana()][] = $d;
     }
-
+ 
     //Para modificar se carga el bloque elegido en el formulario
     if ($_SERVER['REQUEST_METHOD'] !== 'POST' && isset($_GET['editar'])) {
         foreach ($por_dia as $bloques) {
@@ -74,7 +75,7 @@ try {
     error_log('disponibilidad.php: ' . $e->getMessage());
     $mensaje_error = 'Ocurrió un error inesperado. Intentá de nuevo más tarde.';
 }
-
+ 
 $modificando = $form_id > 0;
 if (!in_array($form_duracion, $duraciones, true) && $form_duracion > 0) {
     $duraciones[] = $form_duracion;
@@ -92,10 +93,10 @@ if (!in_array($form_duracion, $duraciones, true) && $form_duracion > 0) {
 <body>
     <p><a href="menu.php">&larr; Menú</a></p>
     <h1>Mi disponibilidad</h1>
-
+ 
     <?php if ($mensaje_ok !== '') { ?><p class="mensaje ok"><?= h($mensaje_ok) ?></p><?php } ?>
     <?php if ($mensaje_error !== '') { ?><p class="mensaje error"><?= h($mensaje_error) ?></p><?php } ?>
-
+ 
     <h2>Mi semana</h2>
     <table>
         <tr><th>Día</th><th>Horario de atención</th></tr>
@@ -124,13 +125,13 @@ if (!in_array($form_duracion, $duraciones, true) && $form_duracion > 0) {
             </tr>
         <?php } ?>
     </table>
-
+ 
     <h2><?= $modificando ? 'Modificar horario' : 'Agregar horario' ?></h2>
     <form method="post" action="disponibilidad.php">
         <?= campo_csrf() ?>
         <input type="hidden" name="accion" value="<?= $modificando ? 'modificar' : 'crear' ?>">
         <input type="hidden" name="id" value="<?= h($form_id) ?>">
-
+ 
         <?php if ($modificando) { ?>
             <p>
                 <label>Día:
@@ -149,7 +150,7 @@ if (!in_array($form_duracion, $duraciones, true) && $form_duracion > 0) {
                 <?php } ?>
             </fieldset>
         <?php } ?>
-
+ 
         <p><label>Desde: <input type="time" name="hora_inicio" value="<?= h($form_inicio) ?>" required></label></p>
         <p><label>Hasta: <input type="time" name="hora_fin" value="<?= h($form_fin) ?>" required></label></p>
         <p>
@@ -166,5 +167,6 @@ if (!in_array($form_duracion, $duraciones, true) && $form_duracion > 0) {
             <?php if ($modificando) { ?><a href="disponibilidad.php">Cancelar</a><?php } ?>
         </p>
     </form>
+    <?php require __DIR__ . '/pie.php'; ?>
 </body>
 </html>

@@ -1,6 +1,4 @@
 <?php
-
-//El namespace tiene que coincidir con la carpeta donde esta el archivo
 namespace KineDates\Logica\Modelos;
 
 //Acciones que se registran en el historial de un turno (columna accion de historial_turno)

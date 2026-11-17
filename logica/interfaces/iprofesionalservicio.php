@@ -1,6 +1,4 @@
 <?php
-
-//El namespace tiene que coincidir con la carpeta: logica/interfaces/
 namespace KineDates\Logica\Interfaces;
 
 use KineDates\Logica\Modelos\Profesional;

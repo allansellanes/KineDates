@@ -1,11 +1,4 @@
--- ============================================================
--- KineDates - consultas.sql
--- Diez consultas documentadas. Cada una responde a una necesidad real del sistema.
--- Se ejecuta despues de estructura.sql, datos.sql y vistas.sql.
--- Elementos que se usan: WHERE, JOIN, COUNT, SUM, AVG, MAX, MIN, GROUP BY, ORDER BY (y HAVING).
--- ============================================================
 USE kinedates;
-
 -- ------------------------------------------------------------
 -- 1) Pacientes con la cuenta activa, ordenados por apellido.
 --    Necesidad: listado de pacientes que pueden reservar turnos.

@@ -77,5 +77,6 @@ try {
             </tr>
         <?php } ?>
     </table>
+    <?php require __DIR__ . '/pie.php'; ?>
 </body>
 </html>

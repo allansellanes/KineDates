@@ -59,5 +59,6 @@ try {
             </table>
         <?php } ?>
     <?php } ?>
+    <?php require __DIR__ . '/pie.php'; ?>
 </body>
 </html>

@@ -38,5 +38,6 @@ $volver = 'agenda.php';
     <?php if ($mensaje_error !== '') { ?><p class="mensaje error"><?= h($mensaje_error) ?></p><?php } ?>
 
     <?php require __DIR__ . '/tabla_turnos.php'; ?>
+    <?php require __DIR__ . '/pie.php'; ?>
 </body>
 </html>

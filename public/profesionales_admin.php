@@ -164,5 +164,6 @@ $modificando = $form_id > 0;
             <?php } ?>
         </table>
     <?php } ?>
+    <?php require __DIR__ . '/pie.php'; ?>
 </body>
 </html>

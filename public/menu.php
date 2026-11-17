@@ -66,5 +66,6 @@ try {
     <form method="post" action="logout.php">
         <button type="submit">Cerrar sesión</button>
     </form>
+    <?php require __DIR__ . '/pie.php'; ?>
 </body>
 </html>

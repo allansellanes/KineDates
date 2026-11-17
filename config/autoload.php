@@ -2,7 +2,7 @@
 spl_autoload_register(function ($clase) {
     $prefijo = 'KineDates\\';
 
-    // Solo cargamos clases de nuestro proyecto
+    // Solo cargamos clases del proyecto
     if (strpos($clase, $prefijo) !== 0) {
         return;
     }

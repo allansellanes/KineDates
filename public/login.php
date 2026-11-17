@@ -81,5 +81,6 @@ try {
     </form>
 
     <p>¿No tenés cuenta? <a href="registro.php">Registrarme</a></p>
+    <?php require __DIR__ . '/pie.php'; ?>
 </body>
 </html>
