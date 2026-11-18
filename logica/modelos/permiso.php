@@ -1,5 +1,4 @@
 <?php
-
 namespace KineDates\Logica\Modelos;
 
 //ACCIONES QUE UN ROL PUEDE REALIZAR. SE USAN COMO Permiso::RESERVAR_TURNO, etc.

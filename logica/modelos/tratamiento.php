@@ -1,5 +1,4 @@
 <?php
-
 namespace KineDates\Logica\Modelos;
 
 use KineDates\Logica\Excepciones\ValidacionException;

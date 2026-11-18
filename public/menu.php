@@ -9,16 +9,16 @@ use KineDates\Logica\Modelos\Permiso;
 //El menu muestra solo las opciones para las que el usuario tiene permiso.
 //La opcion pasa a ser un link recien cuando el archivo de la pantalla existe en public/.
 $opciones = array(
-    Permiso::GESTIONAR_USUARIOS       => array('Gestionar usuarios', 'usuarios.php'),
-    Permiso::GESTIONAR_PROFESIONALES  => array('Gestionar profesionales', 'profesionales_admin.php'),
-    Permiso::GESTIONAR_ESPECIALIDADES => array('Gestionar especialidades', 'especialidades_admin.php'),
-    Permiso::CONSULTAR_PROFESIONALES  => array('Ver profesionales', 'profesionales.php'),
-    Permiso::CONSULTAR_ESPECIALIDADES => array('Ver especialidades', 'especialidades.php'),
-    Permiso::GESTIONAR_DISPONIBILIDAD => array('Mi disponibilidad', 'disponibilidad.php'),
-    Permiso::CONSULTAR_AGENDA         => array('Mi agenda', 'agenda.php'),
-    Permiso::RESERVAR_TURNO           => array('Reservar turno', 'reservar_turno.php'),
-    Permiso::CONSULTAR_TURNOS         => array('Ver turnos', 'turnos.php'),
-    Permiso::CONSULTAR_HISTORIAL      => array('Historial', 'historial.php')
+    Permiso::GESTIONAR_USUARIOS       => array('Gestionar usuarios', 'views/usuarios.php'),
+    Permiso::GESTIONAR_PROFESIONALES  => array('Gestionar profesionales', 'views/profesionales_admin.php'),
+    Permiso::GESTIONAR_ESPECIALIDADES => array('Gestionar especialidades', 'views/especialidades_admin.php'),
+    Permiso::CONSULTAR_PROFESIONALES  => array('Ver profesionales', 'views/profesionales.php'),
+    Permiso::CONSULTAR_ESPECIALIDADES => array('Ver especialidades', 'views/especialidades.php'),
+    Permiso::GESTIONAR_DISPONIBILIDAD => array('Mi disponibilidad', 'views/disponibilidad.php'),
+    Permiso::CONSULTAR_AGENDA         => array('Mi agenda', 'views/agenda.php'),
+    Permiso::RESERVAR_TURNO           => array('Reservar turno', 'views/reservar_turno.php'),
+    Permiso::CONSULTAR_TURNOS         => array('Ver turnos', 'views/turnos.php'),
+    Permiso::CONSULTAR_HISTORIAL      => array('Historial', 'views/historial.php')
 );
 
 try {
@@ -60,12 +60,12 @@ try {
                 </li>
             <?php } ?>
         <?php } ?>
-        <li><a href="perfil.php">Mi perfil</a></li>
+        <li><a href="views/perfil.php">Mi perfil</a></li>
     </ul>
 
     <form method="post" action="logout.php">
         <button type="submit">Cerrar sesión</button>
     </form>
-    <?php require __DIR__ . '/pie.php'; ?>
+    <?php require __DIR__ . '/views/private_views/pie.php'; ?>
 </body>
 </html>

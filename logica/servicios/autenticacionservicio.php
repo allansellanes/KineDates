@@ -1,6 +1,4 @@
 <?php
-
-//El namespace tiene que coincidir con la carpeta: logica/servicios/
 namespace KineDates\Logica\Servicios;
 
 use KineDates\Factory\UsuarioFactory;
@@ -16,9 +14,6 @@ use KineDates\Persistencia\Interfaces\IUsuarioRepositorio;
 //Recibe el repositorio por el constructor, pero como INTERFAZ: no sabe si hay MySQL o cualquier otra cosa atras.
 class AutenticacionServicio implements IAutenticacionServicio {
 
-    const LARGO_MINIMO_CONTRASENA = 8;
-    const LARGO_MAXIMO_CONTRASENA = 72; //limite de password_hash (bcrypt)
-
     private IUsuarioRepositorio $repositorio;
 
     public function __construct(IUsuarioRepositorio $repositorio) {
@@ -28,7 +23,7 @@ class AutenticacionServicio implements IAutenticacionServicio {
     //REGISTRO (RF 001-01)
     public function registrarPaciente(string $nombre, string $apellido, string $correo, string $contrasena, string $telefono): Paciente {
         //1. Politica de contraseña (esto es regla del servicio, la entidad solo recibe el hash)
-        $this->validarContrasena($contrasena);
+        PoliticaContrasena::validar($contrasena);
         $hash = password_hash($contrasena, PASSWORD_DEFAULT);
 
         //2. Creamos el paciente con la Factory. Las entidades validan nombre, apellido, correo y telefono
@@ -91,18 +86,6 @@ class AutenticacionServicio implements IAutenticacionServicio {
     }
 
     //METODOS PRIVADOS
-    private function validarContrasena(string $contrasena): void {
-        if ($contrasena === '') {
-            throw new ValidacionException('La contraseña es obligatoria.');
-        }
-        if (strlen($contrasena) < self::LARGO_MINIMO_CONTRASENA) {
-            throw new ValidacionException('La contraseña debe tener al menos ' . self::LARGO_MINIMO_CONTRASENA . ' caracteres.');
-        }
-        if (strlen($contrasena) > self::LARGO_MAXIMO_CONTRASENA) {
-            throw new ValidacionException('La contraseña no puede superar los ' . self::LARGO_MAXIMO_CONTRASENA . ' caracteres.');
-        }
-    }
-
     private function abrirSesionPHP(): void {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();

@@ -95,6 +95,6 @@ try {
     </form>
 
     <p>¿Ya tenés cuenta? <a href="login.php">Iniciar sesión</a></p>
-    <?php require __DIR__ . '/pie.php'; ?>
+    <?php require __DIR__ . '/views/private_views/pie.php'; ?>
 </body>
 </html>

@@ -1,6 +1,4 @@
 <?php
-
-//El namespace tiene que coincidir con la carpeta: factory/
 namespace KineDates\Factory;
 
 use InvalidArgumentException;

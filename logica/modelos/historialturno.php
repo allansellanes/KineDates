@@ -1,6 +1,4 @@
 <?php
-
-//El namespace tiene que coincidir con la carpeta donde esta el archivo
 namespace KineDates\Logica\Modelos;
 
 use DateTime;
