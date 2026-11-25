@@ -1,9 +1,10 @@
+
 # Configuracion local con credenciales
 /config/config.php
 /config/config.local.php
 /.env
 
-# Script temporal de conexion
+# Script de conexion local
 /persistencia/conexiondb.php
 
 # Dependencias
@@ -16,3 +17,7 @@
 # Archivos temporales
 *.log
 Thumbs.db
+Desktop.ini
+
+# Respaldos temporales
+/respaldo_public/
