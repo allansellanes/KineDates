@@ -1,9 +1,6 @@
 -- ============================================================
--- KineDates - usuarios.sql
--- Crea los tres usuarios de MySQL del proyecto y les asigna sus permisos.
+-- Creamos los tres usuarios de MySQL del proyecto y les asigna sus permisos.
 -- Se ejecuta como root, DESPUES de estructura.sql.
--- IMPORTANTE: cambiar las contraseñas de ejemplo antes de usar en produccion
--- (la de app_user tiene que ser la misma que figura en persistencia/conexiondb.php).
 -- ============================================================
 
 -- Se borran primero por si el script se ejecuta mas de una vez

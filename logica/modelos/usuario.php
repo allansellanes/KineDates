@@ -105,10 +105,8 @@ public function setId_usuario($id_usuario) {
         if (password_get_info($contrasena)['algo'] === null) {
             throw new ValidacionException('La contraseña debe guardarse como hash, no en texto plano.');
         }
- 
         $this->contrasena = $contrasena;
     }
- 
 
         //METODOS PROPIOS DEL USUARIO
     public function getNombreCompleto() {

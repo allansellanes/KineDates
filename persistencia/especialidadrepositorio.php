@@ -24,7 +24,6 @@ class EspecialidadRepositorio implements IEspecialidadRepositorio {
         if ($especialidad->getId_especialidad() !== null) {
             throw new PersistenciaException('La especialidad ya está guardada.');
         }
-
         try {
             $consulta = $this->pdo->prepare('INSERT INTO especialidad (nombre, descripcion, activa, id_administrador) VALUES (?, ?, ?, ?)');
             $consulta->execute(array(
